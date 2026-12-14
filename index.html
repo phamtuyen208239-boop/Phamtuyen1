@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Ocean Glass 3D • Soạn & Kiểm Hàng Pro</title>
+  <style>
+    :root {
+      --bg-abyss: #030b1a;
+      --bg-navy: #071936;
+      --bg-ocean: #0c2e5e;
+      --bg-lagoon: #114685;
+
+      --glass-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+      --glass-elevated: linear-gradient(155deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.08) 100%);
+      --glass-recessed: rgba(3, 12, 28, 0.62);
+      --glass-pill: rgba(56, 189, 248, 0.14);
+
+      --border-light: rgba(255, 255, 255, 0.30);
+      --border-subtle: rgba(186, 230, 253, 0.18);
+      --border-cyan: rgba(34, 211, 238, 0.48);
+
+      --text: #f8fbff;
+      --muted: rgba(219, 237, 255, 0.82);
+      --cyan: #22d3ee;
+      --cyan-deep: #0284c7;
+      --sky: #38bdf8;
+
+      --ok: #34d399;
+      --ok-bg: rgba(16, 185, 129, 0.20);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.20);
+      --idle: #7dd3fc;
+      --idle-bg: rgba(56, 189, 248, 0.18);
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.22);
+
+      --shadow-3d-card:
+        0 18px 38px -8px rgba(1, 7, 20, 0.65),
+        0 6px 16px -4px rgba(3, 18, 44, 0.45),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 0 rgba(6, 24, 58, 0.45);
+
+      --shadow-3d-tile:
+        0 10px 22px -6px rgba(1, 8, 22, 0.55),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+
+      --shadow-3d-btn:
+        0 5px 0 rgba(3, 13, 32, 0.68),
+        0 10px 20px rgba(2, 10, 26, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+
+      --shadow-3d-btn-primary:
+        0 5px 0 #0369a1,
+        0 12px 24px rgba(14, 165, 233, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+
+      --shadow-3d-btn-pressed:
+        0 1px 0 rgba(3, 13, 32, 0.75),
+        0 3px 8px rgba(2, 10, 26, 0.4),
+        inset 0 1px 2px rgba(0, 0, 0, 0.25);
+
+      --shadow-recessed:
+        inset 0 2px 6px rgba(1, 6, 18, 0.62),
+        0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    body.light-mode {
+      --bg-abyss: #cfe4fa;
+      --bg-navy: #e2effd;
+      --bg-ocean: #eef6ff;
+      --bg-lagoon: #d9ecff;
+
+      --glass-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.90) 0%, rgba(240, 248, 255, 0.76) 100%);
+      --glass-elevated: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 246, 255, 0.88) 100%);
+      --glass-recessed: rgba(226, 240, 253, 0.88);
+      --glass-pill: rgba(2, 132, 199, 0.10);
+
+      --border-light: rgba(255, 255, 255, 0.95);
+      --border-subtle: rgba(12, 74, 110, 0.16);
+      --border-cyan: rgba(2, 132, 199, 0.42);
+
+      --text: #08203e;
+      --muted: #334e68;
+      --cyan: #0284c7;
+      --cyan-deep: #0369a1;
+      --sky: #0ea5e9;
+
+      --ok: #047857;
+      --ok-bg: rgba(16, 185, 129, 0.15);
+      --warn: #b45309;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --idle: #0369a1;
+      --idle-bg: rgba(14, 165, 233, 0.14);
+      --danger: #be123c;
+      --danger-bg: rgba(225, 29, 72, 0.14);
+
+      --shadow-3d-card:
+        0 16px 34px -8px rgba(12, 52, 102, 0.16),
+        0 4px 12px -2px rgba(12, 52, 102, 0.08),
+        inset 0 1px 0 0 #ffffff,
+        inset 0 -1px 0 0 rgba(186, 220, 252, 0.7);
+
+      --shadow-3d-tile:
+        0 8px 18px -5px rgba(12, 52, 102, 0.13),
+        inset 0 1px 0 0 #ffffff;
+
+      --shadow-3d-btn:
+        0 4px 0 rgba(148, 184, 218, 0.85),
+        0 8px 16px rgba(12, 52, 102, 0.12),
+        inset 0 1px 0 #ffffff;
+
+      --shadow-3d-btn-primary:
+        0 4px 0 #075985,
+        0 10px 20px rgba(2, 132, 199, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+
+      --shadow-3d-btn-pressed:
+        0 1px 0 rgba(148, 184, 218, 0.9),
+        0 2px 6px rgba(12, 52, 102, 0.12),
+        inset 0 1px 2px rgba(12, 52, 102, 0.14);
+
+      --shadow-recessed:
+        inset 0 2px 5px rgba(12, 52, 102, 0.11),
+        0 1px 0 #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 14% 6%, rgba(34, 211, 238, 0.24), transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.18), transparent 44%),
+        radial-gradient(circle at 50% 94%, rgba(14, 165, 233, 0.20), transparent 50%),
+        linear-gradient(160deg, var(--bg-abyss) 0%, var(--bg-navy) 48%, var(--bg-ocean) 82%, var(--bg-lagoon) 100%);
+      background-attachment: fixed;
+      touch-action: manipulation;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding: 14px 12px 74px;
+    }
+
+    .app {
+      max-width: 590px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 3D Ocean Glass Card Layer */
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--glass-surface);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1px solid var(--border-subtle);
+      border-top-color: var(--border-light);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-3d-card);
+      transform: translateZ(0);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    /* Ánh phản chiếu kính mờ nhẹ nhàng, GPU-accelerated & không cản chạm */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        118deg,
+        transparent 22%,
+        rgba(255, 255, 255, 0.11) 47%,
+        rgba(34, 211, 238, 0.10) 53%,
+        transparent 76%
+      );
+      transform: translate3d(-135%, 0, 0);
+      animation: oceanGlassSweep 8.5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes oceanGlassSweep {
+      0%, 68% { transform: translate3d(-135%, 0, 0); }
+      100% { transform: translate3d(135%, 0, 0); }
+    }
+
+    /* Viền sáng Ocean Cyan 3D trên thẻ tiêu đề */
+    .rainbow-top {
+      padding-top: 22px;
+      background: var(--glass-elevated);
+    }
+
+    .rainbow-top::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #22d3ee, #bae6fd, #22d3ee, #0284c7);
+      background-size: 200% 100%;
+      animation: cyanWave 7s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes cyanWave {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--cyan);
+      background: var(--glass-pill);
+      border: 1px solid var(--border-cyan);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    h1 {
+      margin: 12px 0 6px;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 10px rgba(2, 12, 32, 0.25);
+    }
+
+    .sub {
+      margin: 0 0 13px;
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    /* Thanh trạng thái chìm 3D (Recessed Glass Well) */
+    .clock-bar {
+      background: var(--glass-recessed);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 11px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-recessed);
+    }
+
+    .save-status-ok { color: var(--ok); }
+    .save-status-err { color: var(--danger); }
+
+    .save-banner {
+      display: none;
+      margin-top: 11px;
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger);
+      border-radius: 15px;
+      padding: 12px 13px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      font-weight: 600;
+      box-shadow: var(--shadow-3d-tile);
+    }
+
+    .save-banner.show {
+      display: block;
+    }
+
+    .time-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 11px;
+    }
+
+    .meta-box {
+      background: var(--glass-recessed);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      box-shadow: var(--shadow-recessed);
+    }
+
+    .meta-box strong {
+      display: block;
+      color: var(--text);
+      font-size: 13.5px;
+      margin-top: 3px;
+    }
+
+    .order-bar {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .order-bar select {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .order-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 11px;
+    }
+
+    /* 4 Thẻ thống kê nổi khối 3D */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 420px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat {
+      background: var(--glass-elevated);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-top-color: var(--border-light);
+      border-radius: 20px;
+      padding: 14px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-3d-tile);
+      transition: transform 0.18s ease;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .stat-val {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-val.ok { color: var(--ok); }
+    .stat-val.warn { color: var(--warn); }
+    .stat-val.idle { color: var(--cyan); }
+
+    .unit-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .unit-chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--glass-pill);
+      border: 1px solid var(--border-cyan);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    /* Thanh tiến độ 3D bóng kính */
+    .progress-track {
+      height: 13px;
+      border-radius: 999px;
+      background: var(--glass-recessed);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-recessed);
+      overflow: hidden;
+      margin: 11px 0 13px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #22d3ee);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn);
+      border-radius: 15px;
+      padding: 12px 13px;
+      font-size: 13.5px;
+      line-height: 1.46;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .notice.done {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+    }
+
+    .dup-alert {
+      display: none;
+      margin-top: 10px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger);
+      border-radius: 15px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .dup-alert.show {
+      display: block;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    /* Ô nhập liệu 3D chìm nhẹ (Recessed Input) */
+    textarea, input, select {
+      width: 100%;
+      min-height: 48px;
+      color: var(--text);
+      background: var(--glass-recessed);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 16px;
+      font-family: inherit;
+      box-shadow: var(--shadow-recessed);
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: var(--shadow-recessed), 0 0 0 3px rgba(34, 211, 238, 0.22);
+    }
+
+    select {
+      background-image: linear-gradient(45deg, transparent 50%, var(--cyan) 50%), linear-gradient(135deg, var(--cyan) 50%, transparent 50%);
+      background-position: calc(100% - 18px) calc(50% - 2px), calc(100% - 13px) calc(50% - 2px);
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: 34px;
+    }
+
+    textarea {
+      min-height: 102px;
+      resize: vertical;
+      line-height: 1.48;
+    }
+
+    textarea::placeholder, input::placeholder {
+      color: var(--muted);
+      opacity: 0.62;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 11px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 0.95fr 1fr 1.25fr;
+      gap: 9px;
+      margin-top: 11px;
+      align-items: end;
+    }
+
+    @media (max-width: 440px) {
+      .grid-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .grid-3 .span-2-mobile {
+        grid-column: span 2;
+      }
+    }
+
+    /* Nút bấm 3D Tactile Ocean Glass */
+    button, .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 48px;
+      border: 1px solid var(--border-subtle);
+      border-top-color: var(--border-light);
+      background: var(--glass-elevated);
+      color: var(--text);
+      border-radius: 15px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      box-shadow: var(--shadow-3d-btn);
+      transform: translateY(0);
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease, filter 0.15s ease;
+    }
+
+    button:active, .btn:active {
+      transform: translateY(3px);
+      box-shadow: var(--shadow-3d-btn-pressed);
+      filter: brightness(0.96);
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Nút chính Ocean Cyan 3D */
+    .btn-prism {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: 1px solid rgba(186, 230, 253, 0.65);
+      font-weight: 800;
+      text-shadow: 0 1px 2px rgba(3, 37, 76, 0.45);
+      box-shadow: var(--shadow-3d-btn-primary);
+    }
+
+    .btn-prism:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0369a1, 0 4px 10px rgba(14, 165, 233, 0.3);
+    }
+
+    .btn-ok {
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.28) 0%, rgba(16, 185, 129, 0.18) 100%);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: var(--ok);
+    }
+
+    .btn-warn {
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.28) 0%, rgba(245, 158, 11, 0.18) 100%);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: var(--warn);
+    }
+
+    .btn-danger {
+      background: linear-gradient(180deg, rgba(251, 113, 133, 0.28) 0%, rgba(225, 29, 72, 0.18) 100%);
+      border-color: rgba(251, 113, 133, 0.55);
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      min-height: 42px;
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 12px;
+      box-shadow: 0 3px 0 rgba(3, 13, 32, 0.55), 0 6px 12px rgba(2, 10, 26, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    body.light-mode .btn-sm {
+      box-shadow: 0 3px 0 rgba(148, 184, 218, 0.8), 0 5px 10px rgba(12, 52, 102, 0.10), inset 0 1px 0 #ffffff;
+    }
+
+    .btn-sm:active {
+      transform: translateY(2px);
+      box-shadow: var(--shadow-3d-btn-pressed);
+    }
+
+    /* Thanh tab lọc phân lớp 3D */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 2px 8px;
+      margin-top: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      min-height: 40px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--glass-recessed);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 rgba(3, 13, 32, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    body.light-mode .tab-btn {
+      box-shadow: 0 2px 0 rgba(148, 184, 218, 0.7), inset 0 1px 0 #ffffff;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: rgba(186, 230, 253, 0.7);
+      box-shadow: 0 3px 0 #0369a1, 0 6px 14px rgba(14, 165, 233, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    /* Thẻ từng sản phẩm phân lớp 3D */
+    .item {
+      background: var(--glass-elevated);
+      border: 1px solid var(--border-subtle);
+      border-top-color: var(--border-light);
+      border-left-width: 6px;
+      border-radius: 19px;
+      padding: 14px;
+      margin-top: 12px;
+      box-shadow: var(--shadow-3d-tile);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .item.status-idle { border-left-color: var(--cyan); }
+
+    .item.status-missing {
+      border-left-color: var(--warn);
+      background: linear-gradient(95deg, rgba(251, 191, 36, 0.12), transparent 50%), var(--glass-elevated);
+    }
+
+    .item.status-done {
+      border-left-color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.48);
+      background: linear-gradient(95deg, rgba(52, 211, 153, 0.14), transparent 50%), var(--glass-elevated);
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .item-title {
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.38;
+      word-break: break-word;
+    }
+
+    .code-tag {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 2px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cyan);
+      background: var(--glass-recessed);
+      border: 1px solid var(--border-cyan);
+    }
+
+    .unit-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--glass-pill);
+      border: 1px solid var(--border-cyan);
+      vertical-align: middle;
+    }
+
+    .item-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.48;
+    }
+
+    .badge {
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .badge.ok { background: var(--ok-bg); color: var(--ok); border-color: rgba(52, 211, 153, 0.4); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); border-color: rgba(251, 191, 36, 0.4); }
+    .badge.idle { background: var(--idle-bg); color: var(--idle); border-color: rgba(56, 189, 248, 0.4); }
+
+    .item-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 13px;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .qty-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 46px;
+      height: 46px;
+      min-height: 46px;
+      padding: 0;
+      border-radius: 13px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .qty-readout {
+      min-width: 82px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: var(--glass-recessed);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-recessed);
+    }
+
+    .item-btn-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    /* Bảng lịch sử thao tác phân lớp */
+    .log-list {
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 11px;
+      padding: 4px 2px;
+    }
+
+    .log-entry {
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--glass-recessed);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.44;
+      box-shadow: var(--shadow-recessed);
+    }
+
+    /* Modal 3D Ocean Glass */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 10, 26, 0.76);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(160deg, var(--bg-ocean) 0%, var(--bg-navy) 100%);
+      color: var(--text);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 24px 50px rgba(1, 6, 18, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.light-mode .modal-box {
+      background: linear-gradient(160deg, #ffffff 0%, #e8f3fe 100%);
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-box h3 {
+      margin: 0 0 11px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(12, 46, 94, 0.96) 0%, rgba(5, 20, 46, 0.98) 100%);
+      border: 1px solid var(--cyan);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 120;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(1, 8, 22, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- 1. Header & Cảnh báo lưu trữ -->
+    <div class="card rainbow-top">
+      <div class="top-bar">
+        <div class="pill">🌊 Ocean Glass 3D • Kiểm Hàng Pro</div>
+        <button id="themeToggleBtn" class="btn-sm" type="button">☀️ Chế độ sáng</button>
+      </div>
+      <h1>Soạn & Kiểm Kê Lấy Hàng</h1>
+      <p class="sub">Dán tin nhắn đơn hàng tự động phân loại Thùng / Cái / Cuộn / Cây / Sợi, quản lý nhiều đơn và tối ưu 100% thao tác chạm trên Safari iPhone.</p>
+      <div class="clock-bar">
+        <span id="liveClock">--/--/---- • --:--:--</span>
+        <span id="saveStatusBadge" class="save-status-ok">● Đã lưu an toàn</span>
+      </div>
+      <div id="saveErrorBanner" class="save-banner">
+        ⚠️ <b>CẢNH BÁO: Dữ liệu chưa được lưu vào bộ nhớ Safari!</b> (Có thể do đang bật Duyệt web riêng tư hoặc đầy bộ nhớ). Hãy bấm <b>Tải sao lưu JSON</b> hoặc <b>Copy dữ liệu sao lưu</b> để tránh mất đơn!
+      </div>
+      <div class="time-meta">
+        <div class="meta-box">
+          Bắt đầu lấy hàng
+          <strong id="startTimeText">Chưa bắt đầu</strong>
+        </div>
+        <div class="meta-box">
+          Lần lấy gần nhất
+          <strong id="lastPickTimeText">Chưa lấy món nào</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Quản lý nhiều đơn hàng cùng lúc -->
+    <div class="card">
+      <label for="orderSelect">📂 Đơn hàng đang làm việc (Quản lý nhiều đơn song song)</label>
+      <div class="order-bar">
+        <select id="orderSelect"></select>
+        <button id="newOrderBtn" class="btn-prism btn-sm" type="button">+ Đơn mới</button>
+      </div>
+      <div class="order-actions">
+        <button id="renameOrderBtn" class="btn-sm" type="button">✏️ Đổi tên</button>
+        <button id="undoBtn" class="btn-sm btn-warn" type="button" disabled>↩ Hoàn tác</button>
+        <button id="deleteOrderBtn" class="btn-sm btn-danger" type="button">🗑 Xoá đơn</button>
+      </div>
+    </div>
+
+    <!-- 3. Báo cáo tổng hợp -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Tổng Mã Hàng</div>
+        <div class="stat-val" id="sumCodes">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Tổng Cần Lấy</div>
+        <div class="stat-val idle" id="sumNeeded">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Đã Lấy</div>
+        <div class="stat-val ok" id="sumPicked">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Còn Thiếu</div>
+        <div class="stat-val warn" id="sumMissing">0</div>
+      </div>
+    </div>
+
+    <!-- Tiến độ & Xuất báo cáo đơn hiện tại / tất cả đơn -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <strong>📊 Tiến độ hoàn thành đơn hiện tại</strong>
+        <strong id="progressText">0 / 0 mã (0%)</strong>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="notice" id="statusNotice">
+        Chưa có sản phẩm trong đơn. Dán tin nhắn đơn hàng bên dưới để hệ thống tự thêm ngay.
+      </div>
+      <div class="unit-summary" id="unitSummary"></div>
+
+      <div class="grid-2" style="margin-top:11px;">
+        <button id="copyReportBtn" class="btn-prism" type="button">📋 Copy báo cáo đơn này</button>
+        <button id="exportExcelBtn" class="btn-ok" type="button">📥 Xuất Excel đơn này</button>
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <button id="copyAllOrdersReportBtn" type="button">📑 Copy tổng hợp TẤT CẢ đơn</button>
+        <button id="exportAllOrdersExcelBtn" class="btn-ok" type="button">📊 Xuất Excel TẤT CẢ đơn</button>
+      </div>
+    </div>
+
+    <!-- 4. Dán nhanh tin nhắn đơn hàng -->
+    <div class="card">
+      <label for="autoMsgInput">⚡ Dán nhanh tin nhắn đơn hàng (Tự động nhận diện ngay khi dán)</label>
+      <textarea
+        id="autoMsgInput"
+        placeholder="Dán tin nhắn từ Zalo/Messenger vào đây, ví dụ:&#10;VM 13 1 THÙNG&#10;BÓP 3M 2 CÂY&#10;DÂY ĐIỆN 2.5 3 CUỘN&#10;CẢM CAM 5M 8M ML 5 SỢI"
+      ></textarea>
+      <div id="dupAlertBox" class="dup-alert"></div>
+      <div class="grid-2" style="margin-top:9px;">
+        <button id="parseNowBtn" class="btn-prism" type="button">⚡ Nhận diện ngay</button>
+        <button id="clearInputBtn" type="button">🧹 Xoá ô dán</button>
+      </div>
+    </div>
+
+    <!-- 5. Thêm sản phẩm lẻ -->
+    <div class="card">
+      <label>➕ Thêm sản phẩm thủ công</label>
+      <div class="grid-2" style="margin-top:0;">
+        <div>
+          <label for="manualCode">Mã hàng (tuỳ chọn)</label>
+          <input id="manualCode" type="text" placeholder="VD: VM 13" />
+        </div>
+        <div>
+          <label for="manualName">Tên sản phẩm *</label>
+          <input id="manualName" type="text" placeholder="VD: Máy hàn nhiệt, Đá cắt..." />
+        </div>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label for="manualQty">Số lượng *</label>
+          <input id="manualQty" type="number" min="1" step="any" value="1" />
+        </div>
+        <div>
+          <label for="manualUnit">Phân loại</label>
+          <select id="manualUnit">
+            <option value="Cái">Cái</option>
+            <option value="Thùng">Thùng</option>
+            <option value="Cuộn">Cuộn</option>
+            <option value="Cây">Cây</option>
+            <option value="Sợi">Sợi</option>
+            <option value="Hộp">Hộp</option>
+            <option value="Bịch">Bịch</option>
+            <option value="Bộ">Bộ</option>
+            <option value="Kg">Kg</option>
+            <option value="Mét">Mét</option>
+          </select>
+        </div>
+        <button id="manualAddBtn" class="btn-prism span-2-mobile" type="button">+ Thêm Vào Đơn</button>
+      </div>
+    </div>
+
+    <!-- 6. Danh sách kiểm kê lấy hàng -->
+    <div class="card">
+      <label for="searchInput">🔍 Tìm nhanh theo tên, mã hàng hoặc đơn vị</label>
+      <input id="searchInput" type="search" placeholder="Nhập tên hàng, mã hàng, Thùng, Cái..." />
+
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab-btn active" data-filter="ALL" type="button">Tất cả</button>
+        <button class="tab-btn" data-filter="IDLE" type="button">Chưa lấy</button>
+        <button class="tab-btn" data-filter="MISSING" type="button">Còn thiếu</button>
+        <button class="tab-btn" data-filter="DONE" type="button">Đã lấy đủ</button>
+        <button class="tab-btn" data-filter="Thùng" type="button">Thùng</button>
+        <button class="tab-btn" data-filter="Cái" type="button">Cái</button>
+        <button class="tab-btn" data-filter="Cuộn" type="button">Cuộn</button>
+        <button class="tab-btn" data-filter="Cây" type="button">Cây</button>
+        <button class="tab-btn" data-filter="Sợi" type="button">Sợi</button>
+      </div>
+
+      <div id="itemsContainer"></div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <button id="resetPickedBtn" type="button">↺ Đặt lại số đã lấy</button>
+        <button id="clearItemsBtn" class="btn-danger" type="button">🗑 Xoá hết món trong đơn</button>
+      </div>
+    </div>
+
+    <!-- 7. Sao lưu, Khôi phục & Lịch sử chỉnh sửa -->
+    <div class="card">
+      <label>💾 Sao lưu & Khôi phục dữ liệu trên iPhone (Tải file JSON hoặc Copy mã)</label>
+      <div class="grid-2" style="margin-top:0;">
+        <button id="backupBtn" type="button">📤 Tải file sao lưu (.json)</button>
+        <button id="restoreBtn" type="button">📥 Khôi phục từ file</button>
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <button id="copyBackupTextBtn" type="button">📋 Copy mã sao lưu</button>
+        <button id="pasteRestoreBtn" type="button">📲 Dán mã khôi phục</button>
+      </div>
+      <input id="restoreFileInput" type="file" accept=".json,application/json,text/plain" style="display:none;" />
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+        <strong>🕒 Lịch sử thao tác & chỉnh sửa</strong>
+        <button id="clearLogsBtn" class="btn-sm" type="button">Xoá lịch sử</button>
+      </div>
+      <div class="log-list" id="logList"></div>
+    </div>
+  </div>
+
+  <!-- Modal chỉnh sửa sản phẩm -->
+  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>✏️ Chỉnh sửa sản phẩm</h3>
+      <input type="hidden" id="editItemId" />
+      <div style="margin-bottom:10px;">
+        <label for="editCode">Mã hàng (tuỳ chọn)</label>
+        <input id="editCode" type="text" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label for="editName">Tên sản phẩm *</label>
+        <input id="editName" type="text" />
+      </div>
+      <div class="grid-2" style="margin-top:0;">
+        <div>
+          <label for="editNeeded">Số lượng cần lấy *</label>
+          <input id="editNeeded" type="number" min="1" step="any" />
+        </div>
+        <div>
+          <label for="editPicked">Số lượng đã lấy</label>
+          <input id="editPicked" type="number" min="0" step="any" />
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label for="editUnit">Đơn vị phân loại</label>
+        <select id="editUnit">
+          <option value="Cái">Cái</option>
+          <option value="Thùng">Thùng</option>
+          <option value="Cuộn">Cuộn</option>
+          <option value="Cây">Cây</option>
+          <option value="Sợi">Sợi</option>
+          <option value="Hộp">Hộp</option>
+          <option value="Bịch">Bịch</option>
+          <option value="Bộ">Bộ</option>
+          <option value="Kg">Kg</option>
+          <option value="Mét">Mét</option>
+        </select>
+      </div>
+      <div class="grid-2" style="margin-top:14px;">
+        <button id="cancelEditBtn" type="button">Huỷ</button>
+        <button id="saveEditBtn" class="btn-prism" type="button">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal sao chép / chia sẻ dự phòng khi Safari iOS chặn Clipboard -->
+  <div id="copyFallbackModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="copyModalTitle">📋 Nội dung báo cáo / sao lưu</h3>
+      <p class="sub" style="margin-bottom:8px;">Safari đang hạn chế tự sao chép. Bạn có thể bấm <b>Chia sẻ / Lưu</b> hoặc chạm giữ vào khung dưới chọn <b>Sao chép</b>:</p>
+      <textarea id="copyFallbackTextarea" readonly style="min-height:170px;font-size:14px;"></textarea>
+      <div class="grid-2" style="margin-top:12px;">
+        <button id="shareSheetBtn" class="btn-prism" type="button">📤 Chia sẻ / Gửi Zalo</button>
+        <button id="selectAllFallbackBtn" type="button">Chọn toàn bộ</button>
+      </div>
+      <button id="closeCopyModalBtn" type="button" style="width:100%;margin-top:8px;">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Modal dán mã khôi phục -->
+  <div id="restoreTextModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>📲 Dán mã sao lưu JSON để khôi phục</h3>
+      <textarea id="restoreTextArea" placeholder="Dán toàn bộ chuỗi JSON đã sao lưu vào đây..." style="min-height:150px;font-size:14px;"></textarea>
+      <div class="grid-2" style="margin-top:12px;">
+        <button id="cancelRestoreTextBtn" type="button">Huỷ</button>
+        <button id="confirmRestoreTextBtn" class="btn-prism" type="button">Khôi phục ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "ocean_prism_multi_orders_v4";
+      var MAX_UNDO = 25;
+      var MAX_LOGS = 120;
+
+      var UNIT_ALIASES = {
+        THUNG: "Thùng",
+        CAI: "Cái",
+        CHIEC: "Cái",
+        CUON: "Cuộn",
+        CAY: "Cây",
+        SOI: "Sợi",
+        HOP: "Hộp",
+        BICH: "Bịch",
+        GOI: "Gói",
+        BO: "Bộ",
+        VIEN: "Viên",
+        KG: "Kg",
+        M: "Mét",
+        MET: "Mét",
+        LIT: "Lít"
+      };
+
+      var UNIT_TOKENS = [
+        "THÙNG", "THUNG",
+        "CÁI", "CAI", "CHIẾC", "CHIEC",
+        "CUỘN", "CUON",
+        "CÂY", "CAY",
+        "SỢI", "SOI",
+        "HỘP", "HOP",
+        "BỊCH", "BICH",
+        "GÓI", "GOI",
+        "BỘ", "BO",
+        "VIÊN", "VIEN",
+        "KG", "MÉT", "MET", "M", "LÍT", "LIT"
+      ];
+
+      var storageHealthy = true;
+      var state = loadState();
+      var currentFilter = "ALL";
+      var undoStack = [];
+      var typingTimer = null;
+
+      function getStamp() {
+        var d = new Date();
+        var dd = String(d.getDate()).padStart(2, "0");
+        var mm = String(d.getMonth() + 1).padStart(2, "0");
+        var yyyy = d.getFullYear();
+        var hh = String(d.getHours()).padStart(2, "0");
+        var mi = String(d.getMinutes()).padStart(2, "0");
+        var ss = String(d.getSeconds()).padStart(2, "0");
+        return {
+          clock: dd + "/" + mm + "/" + yyyy + " • " + hh + ":" + mi + ":" + ss,
+          short: dd + "/" + mm + " " + hh + ":" + mi + ":" + ss,
+          fileDate: yyyy + "-" + mm + "-" + dd + "_" + hh + mi
+        };
+      }
+
+      function createDefaultOrder(name) {
+        var stamp = getStamp().short;
+        return {
+          id: "ord_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+          name: name || ("Đơn hàng " + stamp),
+          createdAt: stamp,
+          startTime: "",
+          lastPickTime: "",
+          items: [],
+          processedLines: {}
+        };
+      }
+
+      function updateSaveIndicator(ok, errorDetail) {
+        storageHealthy = ok;
+        var badge = document.getElementById("saveStatusBadge");
+        var banner = document.getElementById("saveErrorBanner");
+        if (!badge || !banner) return;
+        if (ok) {
+          badge.textContent = "● Đã lưu lúc " + getStamp().short.slice(6);
+          badge.className = "save-status-ok";
+          banner.classList.remove("show");
+        } else {
+          badge.textContent = "⚠️ CHƯA LƯU ĐƯỢC";
+          badge.className = "save-status-err";
+          banner.innerHTML =
+            "⚠️ <b>CẢNH BÁO: Dữ liệu chưa được lưu thành công vào Safari!</b>" +
+            (errorDetail ? " (" + escapeHtml(errorDetail) + ")" : "") +
+            "<br/>Nếu đóng trang lúc này đơn sẽ mất. Hãy bấm <b>Tải file sao lưu (.json)</b> hoặc <b>Copy mã sao lưu</b> ngay!";
+          banner.classList.add("show");
+        }
+      }
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.orders) && parsed.orders.length > 0) {
+              return {
+                theme: parsed.theme === "light" ? "light" : "dark",
+                activeOrderId: parsed.activeOrderId || parsed.orders[0].id,
+                orders: parsed.orders,
+                logs: Array.isArray(parsed.logs) ? parsed.logs : []
+              };
+            }
+          }
+        } catch (e) {
+          storageHealthy = false;
+        }
+        var firstOrder = createDefaultOrder("Đơn chính #1");
+        return {
+          theme: "dark",
+          activeOrderId: firstOrder.id,
+          orders: [firstOrder],
+          logs: []
+        };
+      }
+
+      function saveState() {
+        try {
+          var serialized = JSON.stringify(state);
+          window.localStorage.setItem(STORAGE_KEY, serialized);
+          // Kiểm chứng đọc ngược lại để chắc chắn Safari không chặn ghi
+          var verify = window.localStorage.getItem(STORAGE_KEY);
+          if (!verify || verify.length !== serialized.length) {
+            updateSaveIndicator(false, "Safari từ chối ghi bộ nhớ");
+            showToast("⚠️ Cảnh báo: Chưa lưu được dữ liệu!");
+            return false;
+          }
+          updateSaveIndicator(true);
+          return true;
+        } catch (e) {
+          updateSaveIndicator(false, e && e.name ? e.name : "Lỗi bộ nhớ trình duyệt");
+          showToast("⚠️ Lỗi lưu dữ liệu! Hãy tải file sao lưu ngay.");
+          return false;
+        }
+      }
+
+      function getActiveOrder() {
+        var found = state.orders.find(function (o) { return o.id === state.activeOrderId; });
+        if (!found) {
+          found = state.orders[0];
+          if (!found) {
+            found = createDefaultOrder("Đơn chính #1");
+            state.orders.push(found);
+          }
+          state.activeOrderId = found.id;
+        }
+        if (!Array.isArray(found.items)) found.items = [];
+        if (!found.processedLines) found.processedLines = {};
+        return found;
+      }
+
+      function pushUndo(label) {
+        undoStack.push({
+          label: label,
+          snapshot: JSON.stringify({
+            activeOrderId: state.activeOrderId,
+            orders: state.orders,
+            logs: state.logs
+          })
+        });
+        if (undoStack.length > MAX_UNDO) undoStack.shift();
+        updateUndoButton();
+      }
+
+      function updateUndoButton() {
+        var btn = document.getElementById("undoBtn");
+        btn.disabled = undoStack.length === 0;
+      }
+
+      function performUndo() {
+        if (!undoStack.length) {
+          showToast("Không có thao tác nào để hoàn tác");
+          return;
+        }
+        var last = undoStack.pop();
+        try {
+          var restored = JSON.parse(last.snapshot);
+          state.activeOrderId = restored.activeOrderId;
+          state.orders = restored.orders;
+          state.logs = restored.logs;
+          state.logs.unshift("[" + getStamp().short + "] ↩ Hoàn tác: " + last.label);
+          saveState();
+          render();
+          showToast("Đã hoàn tác: " + last.label);
+        } catch (e) {}
+        updateUndoButton();
+      }
+
+      function addLog(text) {
+        state.logs.unshift("[" + getStamp().short + "] " + text);
+        if (state.logs.length > MAX_LOGS) state.logs.length = MAX_LOGS;
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2300);
+      }
+
+      function stripAccents(str) {
+        return String(str || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d")
+          .replace(/Đ/g, "D");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function normalizeUnit(raw) {
+        if (!raw) return "Cái";
+        var clean = raw.trim();
+        var key = stripAccents(clean).toUpperCase();
+        if (UNIT_ALIASES[key]) return UNIT_ALIASES[key];
+        return clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
+      }
+
+      function cleanChatLine(line) {
+        return String(line || "")
+          .replace(/^[-•*+]\s*/, "")
+          .replace(/\s+\d{1,2}:\d{2}(?::\d{2})?\s*$/, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function extractCodeAndName(rawName) {
+        var text = rawName.trim();
+        var dashMatch = text.match(/^([A-Za-z0-9._-]{2,14})\s*[-–:]\s*(.+)$/);
+        if (dashMatch) {
+          return { code: dashMatch[1].toUpperCase(), name: dashMatch[2].trim() };
+        }
+        return { code: "", name: text };
+      }
+
+      function parseOrderLine(rawLine) {
+        var line = cleanChatLine(rawLine);
+        if (!line) return null;
+        var unitPattern = UNIT_TOKENS.join("|");
+
+        var re1 = new RegExp("^(.+?)\\s+(\\d+(?:[.,]\\d+)?)\\s*(" + unitPattern + ")$", "i");
+        var m = line.match(re1);
+        if (m) {
+          var parsed1 = extractCodeAndName(m[1]);
+          var qty1 = parseFloat(m[2].replace(",", "."));
+          var unit1 = normalizeUnit(m[3]);
+          if (parsed1.name && qty1 > 0) {
+            return { code: parsed1.code, name: parsed1.name, qty: qty1, unit: unit1 };
+          }
+        }
+
+        var re2 = new RegExp("^(.+?)\\s*[xX*]\\s*(\\d+(?:[.,]\\d+)?)\\s*(" + unitPattern + ")?$", "i");
+        m = line.match(re2);
+        if (m) {
+          var parsed2 = extractCodeAndName(m[1]);
+          var qty2 = parseFloat(m[2].replace(",", "."));
+          var unit2 = normalizeUnit(m[3] || "Cái");
+          if (parsed2.name && qty2 > 0) {
+            return { code: parsed2.code, name: parsed2.name, qty: qty2, unit: unit2 };
+          }
+        }
+
+        var re3 = /^(.+?)\s+(\d+(?:[.,]\d+)?)$/;
+        m = line.match(re3);
+        if (m) {
+          var parsed3 = extractCodeAndName(m[1]);
+          var qty3 = parseFloat(m[2].replace(",", "."));
+          if (parsed3.name && qty3 > 0) {
+            return { code: parsed3.code, name: parsed3.name, qty: qty3, unit: "Cái" };
+          }
+        }
+
+        return null;
+      }
+
+      function findDuplicateItem(order, code, name, unit) {
+        var normCode = stripAccents(code).trim().toLowerCase();
+        var normName = stripAccents(name).trim().toLowerCase();
+        var normUnit = stripAccents(unit).trim().toLowerCase();
+
+        return order.items.find(function (it) {
+          var itCode = stripAccents(it.code).trim().toLowerCase();
+          var itName = stripAccents(it.name).trim().toLowerCase();
+          var itUnit = stripAccents(it.unit).trim().toLowerCase();
+          if (normCode && itCode && normCode === itCode) return true;
+          return itName === normName && itUnit === normUnit;
+        });
+      }
+
+      function showDuplicateWarning(messages) {
+        var box = document.getElementById("dupAlertBox");
+        if (!messages || !messages.length) {
+          box.classList.remove("show");
+          box.innerHTML = "";
+          return;
+        }
+        box.innerHTML = "⚠️ <b>Cảnh báo trùng mã/sản phẩm:</b><br/>" + messages.map(escapeHtml).join("<br/>");
+        box.classList.add("show");
+      }
+
+      function addProductToActiveOrder(payload, sourceLabel, skipUndo) {
+        var order = getActiveOrder();
+        var stamp = getStamp().short;
+        var code = (payload.code || "").trim().toUpperCase();
+        var name = (payload.name || "").trim();
+        var qty = Number(payload.qty) || 0;
+        var unit = normalizeUnit(payload.unit || "Cái");
+
+        if (!name || qty <= 0) return { added: false };
+
+        var dup = findDuplicateItem(order, code, name, unit);
+        if (!skipUndo) pushUndo("Thêm " + name);
+
+        if (dup) {
+          dup.needed += qty;
+          dup.updatedAt = stamp;
+          var dupLabel = (dup.code ? "[" + dup.code + "] " : "") + dup.name;
+          addLog("[" + order.name + "] Trùng mã/tên → cộng thêm +" + qty + " " + dup.unit + ' vào "' + dupLabel + '" (Tổng cần: ' + dup.needed + ")");
+          return {
+            added: true,
+            duplicateMsg: '• "' + dupLabel + '" đã có trong đơn → tự cộng thêm +' + qty + " " + dup.unit + " (Tổng cần: " + dup.needed + ")"
+          };
+        }
+
+        order.items.unshift({
+          id: "itm_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+          code: code,
+          name: name,
+          needed: qty,
+          picked: 0,
+          unit: unit,
+          createdAt: stamp,
+          pickedAt: "",
+          updatedAt: stamp
+        });
+        var fullLabel = (code ? "[" + code + "] " : "") + name;
+        addLog("[" + order.name + "] " + sourceLabel + ': "' + fullLabel + '" — Cần ' + qty + " " + unit);
+        return { added: true, duplicateMsg: "" };
+      }
+
+      function processPastedOrTypedText(rawText, forceAll) {
+        if (!rawText || !rawText.trim()) return;
+        var order = getActiveOrder();
+        var lines = rawText.split(/\r?\n/);
+        var addedCount = 0;
+        var dupWarnings = [];
+        var hasPushedUndo = false;
+
+        lines.forEach(function (rawLine, idx) {
+          var cleaned = cleanChatLine(rawLine);
+          if (!cleaned) return;
+
+          var parsed = parseOrderLine(cleaned);
+          if (!parsed) return;
+
+          var isLastLine = idx === lines.length - 1 && !/\r?\n$/.test(rawText);
+          if (!forceAll && isLastLine && cleaned.split(" ").length < 2) return;
+
+          var key = stripAccents(cleaned).toLowerCase();
+          if (!forceAll && order.processedLines[key]) return;
+
+          if (!hasPushedUndo) {
+            pushUndo("Dán nhanh tin nhắn");
+            hasPushedUndo = true;
+          }
+
+          var res = addProductToActiveOrder(parsed, "Dán nhanh", true);
+          if (res.added) {
+            order.processedLines[key] = Date.now();
+            addedCount++;
+            if (res.duplicateMsg) dupWarnings.push(res.duplicateMsg);
+          }
+        });
+
+        if (addedCount > 0) {
+          saveState();
+          render();
+          showDuplicateWarning(dupWarnings);
+          showToast("✅ Đã tự động nhận " + addedCount + " sản phẩm!");
+        } else if (forceAll) {
+          showToast("⚠️ Chưa nhận diện được dòng hợp lệ (VD: VM 13 1 THÙNG)");
+        }
+      }
+
+      function setItemPicked(id, targetPicked) {
+        var order = getActiveOrder();
+        var item = order.items.find(function (x) { return x.id === id; });
+        if (!item) return;
+
+        var nextVal = Math.max(0, Number(targetPicked) || 0);
+        if (nextVal === item.picked) return;
+
+        if (nextVal > item.needed) {
+          var okOver = window.confirm(
+            'Số lượng đã lấy (' + nextVal + ' ' + item.unit + ') vượt quá số lượng yêu cầu (' + item.needed + ' ' + item.unit + ') của "' + item.name + '".\n\nBạn có xác nhận lấy vượt không?'
+          );
+          if (!okOver) return;
+        }
+
+        pushUndo("Cập nhật lấy " + item.name);
+        var stamp = getStamp().short;
+        if (!order.startTime && nextVal > 0) order.startTime = stamp;
+        if (nextVal > item.picked) {
+          order.lastPickTime = stamp;
+          item.pickedAt = stamp;
+        }
+
+        item.picked = nextVal;
+        item.updatedAt = stamp;
+
+        var st = item.picked >= item.needed ? "ĐÃ LẤY ĐỦ" : ("Còn thiếu " + (item.needed - item.picked) + " " + item.unit);
+        addLog("[" + order.name + '] "' + item.name + '": ' + item.picked + "/" + item.needed + " " + item.unit + " (" + st + ")");
+        saveState();
+        render();
+      }
+
+      function openEditModal(id) {
+        var order = getActiveOrder();
+        var item = order.items.find(function (x) { return x.id === id; });
+        if (!item) return;
+        document.getElementById("editItemId").value = item.id;
+        document.getElementById("editCode").value = item.code || "";
+        document.getElementById("editName").value = item.name || "";
+        document.getElementById("editNeeded").value = item.needed;
+        document.getElementById("editPicked").value = item.picked;
+        document.getElementById("editUnit").value = item.unit || "Cái";
+        document.getElementById("editModal").classList.add("open");
+      }
+
+      function closeEditModal() {
+        document.getElementById("editModal").classList.remove("open");
+      }
+
+      function saveEditModal() {
+        var id = document.getElementById("editItemId").value;
+        var order = getActiveOrder();
+        var item = order.items.find(function (x) { return x.id === id; });
+        if (!item) return;
+
+        var code = document.getElementById("editCode").value.trim().toUpperCase();
+        var name = document.getElementById("editName").value.trim();
+        var needed = parseFloat(document.getElementById("editNeeded").value);
+        var picked = parseFloat(document.getElementById("editPicked").value);
+        var unit = document.getElementById("editUnit").value;
+
+        if (!name) {
+          showToast("Tên sản phẩm không được để trống");
+          return;
+        }
+        if (!needed || needed <= 0) {
+          showToast("Số lượng cần phải lớn hơn 0");
+          return;
+        }
+        if (isNaN(picked) || picked < 0) picked = 0;
+
+        if (picked > needed) {
+          var okOver = window.confirm(
+            "Số lượng đã lấy (" + picked + ") lớn hơn số lượng cần (" + needed + "). Xác nhận lưu?"
+          );
+          if (!okOver) return;
+        }
+
+        pushUndo("Sửa sản phẩm " + item.name);
+        var stamp = getStamp().short;
+        item.code = code;
+        item.name = name;
+        item.needed = needed;
+        item.picked = picked;
+        item.unit = unit;
+        item.updatedAt = stamp;
+        if (picked > 0) {
+          if (!order.startTime) order.startTime = stamp;
+          order.lastPickTime = stamp;
+          item.pickedAt = stamp;
+        }
+
+        addLog("[" + order.name + '] Sửa "' + name + '" → ' + picked + "/" + needed + " " + unit);
+        saveState();
+        closeEditModal();
+        render();
+        showToast("Đã lưu thay đổi sản phẩm");
+      }
+
+      function removeItemById(id) {
+        var order = getActiveOrder();
+        var idx = order.items.findIndex(function (x) { return x.id === id; });
+        if (idx === -1) return;
+        var target = order.items[idx];
+        pushUndo("Xoá " + target.name);
+        order.items.splice(idx, 1);
+        addLog("[" + order.name + '] Xoá "' + target.name + '" khỏi đơn');
+        saveState();
+        render();
+        showToast('Đã xoá "' + target.name + '"');
+      }
+
+      // --- TẢI FILE TƯƠNG THÍCH SAFARI iPHONE (File API + Web Share + Blob fallback) ---
+      function downloadFileIOSCompatible(contentString, mimeType, fileName, successLabel) {
+        var blob = new Blob([contentString], { type: mimeType });
+
+        // Trên iOS Safari mới, Web Share API với File cho phép Lưu vào Tệp / Gửi Zalo / Mở trong Excel ngay
+        try {
+          if (typeof File !== "undefined" && navigator.canShare && navigator.share) {
+            var fileObj = new File([blob], fileName, { type: mimeType });
+            if (navigator.canShare({ files: [fileObj] })) {
+              navigator.share({
+                files: [fileObj],
+                title: fileName
+              }).then(function () {
+                showToast(successLabel);
+              }).catch(function (err) {
+                if (err && err.name !== "AbortError") {
+                  triggerAnchorDownload(blob, fileName, successLabel);
+                }
+              });
+              return;
+            }
+          }
+        } catch (e) {}
+
+        triggerAnchorDownload(blob, fileName, successLabel);
+      }
+
+      function triggerAnchorDownload(blob, fileName, successLabel) {
+        try {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          a.rel = "noopener";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () {
+            try { URL.revokeObjectURL(url); } catch (e) {}
+          }, 4000);
+          showToast(successLabel);
+        } catch (err) {
+          showToast("⚠️ Trình duyệt chặn tải file, hãy dùng nút Copy mã sao lưu / báo cáo!");
+        }
+      }
+
+      // --- SAO CHÉP BÁO CÁO CHỐNG TỪ CHỐI CLIPBOARD TRÊN SAFARI iOS ---
+      function openCopyFallbackModal(title, text) {
+        document.getElementById("copyModalTitle").textContent = title;
+        var ta = document.getElementById("copyFallbackTextarea");
+        ta.value = text;
+        document.getElementById("copyFallbackModal").classList.add("open");
+        setTimeout(function () {
+          ta.focus();
+          ta.select();
+          try { ta.setSelectionRange(0, text.length); } catch (e) {}
+        }, 80);
+      }
+
+      function copyTextWithIOSFallback(text, modalTitle) {
+        // Thử execCommand đồng bộ ngay trong luồng chạm của người dùng (Safari iOS ưu tiên đồng bộ)
+        var syncCopied = false;
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "0";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          syncCopied = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (e) {
+          syncCopied = false;
+        }
+
+        if (syncCopied) {
+          showToast("📋 Đã sao chép vào bộ nhớ tạm!");
+          return;
+        }
+
+        // Thử Clipboard API bất đồng bộ; nếu Safari từ chối thì mở modal chọn sẵn + nút Share
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("📋 Đã sao chép vào bộ nhớ tạm!");
+          }).catch(function () {
+            openCopyFallbackModal(modalTitle || "📋 Sao chép nội dung", text);
+          });
+        } else {
+          openCopyFallbackModal(modalTitle || "📋 Sao chép nội dung", text);
+        }
+      }
+
+      function buildSingleOrderReportText(order) {
+        var totalNeeded = order.items.reduce(function (s, it) { return s + it.needed; }, 0);
+        var totalPicked = order.items.reduce(function (s, it) { return s + it.picked; }, 0);
+        var totalMissing = order.items.reduce(function (s, it) { return s + Math.max(0, it.needed - it.picked); }, 0);
+        var capped = order.items.reduce(function (s, it) { return s + Math.min(it.picked, it.needed); }, 0);
+        var pct = totalNeeded > 0 ? Math.min(100, Math.round((capped / totalNeeded) * 100)) : 0;
+
+        var lines = [
+          "BÁO CÁO LẤY HÀNG: " + order.name + " (" + getStamp().short + ")",
+          "Tiến độ: " + totalPicked + "/" + totalNeeded + " (" + pct + "%) | Còn thiếu: " + totalMissing,
+          "Bắt đầu: " + (order.startTime || "-") + " | Lấy gần nhất: " + (order.lastPickTime || "-"),
+          "--------------------------------"
+        ];
+        order.items.forEach(function (it) {
+          var miss = Math.max(0, it.needed - it.picked);
+          var st = it.picked === 0 ? "CHƯA LẤY" : (it.picked >= it.needed ? "ĐỦ" : "THIẾU " + miss + " " + it.unit);
+          var prefix = it.code ? "[" + it.code + "] " : "";
+          lines.push("- " + prefix + it.name + ": " + it.picked + "/" + it.needed + " " + it.unit + " [" + st + "]");
+        });
+        return lines.join("\n");
+      }
+
+      function buildAllOrdersReportText() {
+        var grandCodes = 0;
+        var grandNeeded = 0;
+        var grandPicked = 0;
+        var grandMissing = 0;
+
+        var sections = state.orders.map(function (ord, idx) {
+          var n = ord.items.reduce(function (s, it) { return s + it.needed; }, 0);
+          var p = ord.items.reduce(function (s, it) { return s + it.picked; }, 0);
+          var m = ord.items.reduce(function (s, it) { return s + Math.max(0, it.needed - it.picked); }, 0);
+          grandCodes += ord.items.length;
+          grandNeeded += n;
+          grandPicked += p;
+          grandMissing += m;
+
+          var itemLines = ord.items.length
+            ? ord.items.map(function (it) {
+                var miss = Math.max(0, it.needed - it.picked);
+                var st = it.picked === 0 ? "CHƯA LẤY" : (it.picked >= it.needed ? "ĐỦ" : "THIẾU " + miss + " " + it.unit);
+                var prefix = it.code ? "[" + it.code + "] " : "";
+                return "  • " + prefix + it.name + ": " + it.picked + "/" + it.needed + " " + it.unit + " [" + st + "]";
+              }).join("\n")
+            : "  (Trống)";
+
+          return (
+            (idx + 1) + ". " + ord.name + " (" + ord.items.length + " mã | Đã lấy: " + p + "/" + n + " | Thiếu: " + m + ")\n" +
+            itemLines
+          );
+        });
+
+        var header = [
+          "BÁO CÁO TỔNG HỢP TẤT CẢ ĐƠN HÀNG (" + getStamp().short + ")",
+          "Tổng số đơn: " + state.orders.length + " | Tổng mã: " + grandCodes,
+          "Tổng cần lấy: " + grandNeeded + " | Đã lấy: " + grandPicked + " | Còn thiếu: " + grandMissing,
+          "========================================"
+        ];
+        return header.concat(sections).join("\n");
+      }
+
+      function exportSingleOrderExcel() {
+        var order = getActiveOrder();
+        if (!order.items.length) {
+          showToast("Đơn hiện tại chưa có sản phẩm để xuất");
+          return;
+        }
+        var rowsHtml = order.items.map(function (it, i) {
+          var missing = Math.max(0, it.needed - it.picked);
+          var status = it.picked === 0 ? "Chưa lấy" : (it.picked >= it.needed ? "Đã lấy đủ" : "Còn thiếu");
+          return (
+            "<tr>" +
+            "<td>" + (i + 1) + "</td>" +
+            "<td>" + escapeHtml(it.code || "-") + "</td>" +
+            "<td>" + escapeHtml(it.name) + "</td>" +
+            "<td>" + escapeHtml(it.unit) + "</td>" +
+            "<td>" + it.needed + "</td>" +
+            "<td>" + it.picked + "</td>" +
+            "<td>" + missing + "</td>" +
+            "<td>" + status + "</td>" +
+            "<td>" + escapeHtml(it.pickedAt || it.updatedAt || "") + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        var excelDoc =
+          '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
+          '<head><meta charset="UTF-8"></head><body>' +
+          '<table border="1">' +
+          '<tr><th colspan="9" style="font-size:15px;background:#0ea5e9;color:#fff;">BÁO CÁO LẤY HÀNG - ' + escapeHtml(order.name) + ' (' + getStamp().short + ')</th></tr>' +
+          '<tr style="background:#e2e8f0;font-weight:bold;">' +
+          '<th>STT</th><th>Mã hàng</th><th>Tên sản phẩm</th><th>Đơn vị</th><th>Cần lấy</th><th>Đã lấy</th><th>Còn thiếu</th><th>Trạng thái</th><th>Cập nhật</th>' +
+          '</tr>' +
+          rowsHtml +
+          '</table></body></html>';
+
+        downloadFileIOSCompatible(
+          "\uFEFF" + excelDoc,
+          "application/vnd.ms-excel;charset=utf-8",
+          "Bao_Cao_" + getStamp().fileDate + ".xls",
+          "📥 Đã tạo file Excel đơn hàng!"
+        );
+        addLog("[" + order.name + "] Xuất file Excel báo cáo đơn hàng");
+        saveState();
+        render();
+      }
+
+      function exportAllOrdersExcel() {
+        var totalRows = 0;
+        var rowsHtml = "";
+        state.orders.forEach(function (ord) {
+          ord.items.forEach(function (it) {
+            totalRows++;
+            var missing = Math.max(0, it.needed - it.picked);
+            var status = it.picked === 0 ? "Chưa lấy" : (it.picked >= it.needed ? "Đã lấy đủ" : "Còn thiếu");
+            rowsHtml +=
+              "<tr>" +
+              "<td>" + totalRows + "</td>" +
+              "<td>" + escapeHtml(ord.name) + "</td>" +
+              "<td>" + escapeHtml(it.code || "-") + "</td>" +
+              "<td>" + escapeHtml(it.name) + "</td>" +
+              "<td>" + escapeHtml(it.unit) + "</td>" +
+              "<td>" + it.needed + "</td>" +
+              "<td>" + it.picked + "</td>" +
+              "<td>" + missing + "</td>" +
+              "<td>" + status + "</td>" +
+              "<td>" + escapeHtml(it.pickedAt || it.updatedAt || "") + "</td>" +
+              "</tr>";
+          });
+        });
+
+        if (totalRows === 0) {
+          showToast("Tất cả các đơn đều đang trống");
+          return;
+        }
+
+        var excelDoc =
+          '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
+          '<head><meta charset="UTF-8"></head><body>' +
+          '<table border="1">' +
+          '<tr><th colspan="10" style="font-size:15px;background:#0284c7;color:#fff;">BÁO CÁO TỔNG HỢP TẤT CẢ ĐƠN HÀNG (' + state.orders.length + ' ĐƠN - ' + getStamp().short + ')</th></tr>' +
+          '<tr style="background:#e2e8f0;font-weight:bold;">' +
+          '<th>STT</th><th>Tên đơn hàng</th><th>Mã hàng</th><th>Tên sản phẩm</th><th>Đơn vị</th><th>Cần lấy</th><th>Đã lấy</th><th>Còn thiếu</th><th>Trạng thái</th><th>Cập nhật</th>' +
+          '</tr>' +
+          rowsHtml +
+          '</table></body></html>';
+
+        downloadFileIOSCompatible(
+          "\uFEFF" + excelDoc,
+          "application/vnd.ms-excel;charset=utf-8",
+          "Bao_Cao_Tong_Hop_Tat_Ca_Don_" + getStamp().fileDate + ".xls",
+          "📊 Đã tạo Excel tổng hợp tất cả đơn!"
+        );
+        addLog("Xuất file Excel tổng hợp tất cả " + state.orders.length + " đơn hàng");
+        saveState();
+        render();
+      }
+
+      function render() {
+        if (state.theme === "light") {
+          document.body.classList.add("light-mode");
+          document.getElementById("themeToggleBtn").textContent = "🌙 Chế độ tối";
+        } else {
+          document.body.classList.remove("light-mode");
+          document.getElementById("themeToggleBtn").textContent = "☀️ Chế độ sáng";
+        }
+
+        var order = getActiveOrder();
+
+        var orderSelect = document.getElementById("orderSelect");
+        orderSelect.innerHTML = state.orders.map(function (o) {
+          var count = Array.isArray(o.items) ? o.items.length : 0;
+          return '<option value="' + escapeHtml(o.id) + '"' + (o.id === order.id ? " selected" : "") + ">" +
+            escapeHtml(o.name) + " (" + count + " mã)" +
+            "</option>";
+        }).join("");
+
+        document.getElementById("startTimeText").textContent = order.startTime || "Chưa bắt đầu";
+        document.getElementById("lastPickTimeText").textContent = order.lastPickTime || "Chưa lấy món nào";
+
+        var totalCodes = order.items.length;
+        var totalNeeded = 0;
+        var totalPicked = 0;
+        var totalMissing = 0;
+        var doneCodes = 0;
+
+        order.items.forEach(function (it) {
+          totalNeeded += it.needed;
+          totalPicked += it.picked;
+          var miss = Math.max(0, it.needed - it.picked);
+          totalMissing += miss;
+          if (it.picked >= it.needed && it.needed > 0) doneCodes++;
+        });
+
+        var cappedPicked = order.items.reduce(function (s, it) { return s + Math.min(it.picked, it.needed); }, 0);
+        var pct = totalNeeded > 0 ? Math.min(100, Math.round((cappedPicked / totalNeeded) * 100)) : 0;
+
+        document.getElementById("sumCodes").textContent = totalCodes;
+        document.getElementById("sumNeeded").textContent = totalNeeded;
+        document.getElementById("sumPicked").textContent = totalPicked;
+        document.getElementById("sumMissing").textContent = totalMissing;
+        document.getElementById("progressText").textContent = doneCodes + "/" + totalCodes + " mã (" + pct + "%)";
+        document.getElementById("progressFill").style.width = pct + "%";
+
+        var noticeEl = document.getElementById("statusNotice");
+        if (!totalCodes) {
+          noticeEl.className = "notice";
+          noticeEl.innerHTML = 'Đơn <b>' + escapeHtml(order.name) + '</b> chưa có sản phẩm. Dán tin nhắn vào ô dưới để thêm ngay.';
+        } else if (totalMissing === 0 && doneCodes === totalCodes) {
+          noticeEl.className = "notice done";
+          noticeEl.innerHTML = '✅ <b>Hoàn thành 100% đơn "' + escapeHtml(order.name) + '"!</b> Đã lấy đủ toàn bộ ' + totalCodes + " mã hàng.";
+        } else {
+          noticeEl.className = "notice";
+          noticeEl.innerHTML = '⚠️ <b>Đang soạn đơn:</b> Đủ <b>' + doneCodes + "/" + totalCodes + '</b> mã hàng — Còn thiếu <b>' + totalMissing + "</b> đơn vị.";
+        }
+
+        var unitMap = {};
+        order.items.forEach(function (it) {
+          if (!unitMap[it.unit]) unitMap[it.unit] = { picked: 0, needed: 0 };
+          unitMap[it.unit].picked += it.picked;
+          unitMap[it.unit].needed += it.needed;
+        });
+        document.getElementById("unitSummary").innerHTML = Object.keys(unitMap).map(function (u) {
+          var v = unitMap[u];
+          return '<span class="unit-chip">' + escapeHtml(u) + ": " + v.picked + "/" + v.needed + "</span>";
+        }).join("");
+
+        var q = stripAccents(document.getElementById("searchInput").value.trim().toLowerCase());
+        var filtered = order.items.filter(function (it) {
+          if (currentFilter === "IDLE" && it.picked > 0) return false;
+          if (currentFilter === "MISSING" && (it.picked === 0 || it.picked >= it.needed)) return false;
+          if (currentFilter === "DONE" && it.picked < it.needed) return false;
+          if (
+            currentFilter !== "ALL" &&
+            currentFilter !== "IDLE" &&
+            currentFilter !== "MISSING" &&
+            currentFilter !== "DONE" &&
+            stripAccents(it.unit).toLowerCase() !== stripAccents(currentFilter).toLowerCase()
+          ) {
+            return false;
+          }
+          if (q) {
+            var hay = stripAccents((it.code || "") + " " + it.name + " " + it.unit).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        var listEl = document.getElementById("itemsContainer");
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="sub" style="margin-top:12px;">Không có sản phẩm nào trong mục này.</div>';
+        } else {
+          listEl.innerHTML = filtered.map(function (it) {
+            var isDone = it.picked >= it.needed;
+            var isIdle = it.picked === 0;
+            var miss = Math.max(0, it.needed - it.picked);
+
+            var statusClass = isDone ? "status-done" : (isIdle ? "status-idle" : "status-missing");
+            var badgeClass = isDone ? "ok" : (isIdle ? "idle" : "warn");
+            var badgeLabel = isDone ? "ĐÃ LẤY ĐỦ" : (isIdle ? ("CHƯA LẤY • THIẾU " + miss) : ("THIẾU " + miss + " " + it.unit));
+
+            return (
+              '<div class="item ' + statusClass + '" data-id="' + escapeHtml(it.id) + '">' +
+                '<div class="item-head">' +
+                  '<div>' +
+                    '<div class="item-title">' +
+                      (it.code ? '<span class="code-tag">' + escapeHtml(it.code) + "</span>" : "") +
+                      escapeHtml(it.name) +
+                      '<span class="unit-tag">' + escapeHtml(it.unit) + "</span>" +
+                    "</div>" +
+                    '<div class="item-meta">' +
+                      "Cần lấy: <b>" + it.needed + " " + escapeHtml(it.unit) + "</b> • Còn thiếu: <b>" + miss + "</b><br/>" +
+                      "Thêm lúc: " + escapeHtml(it.createdAt || "-") +
+                      (it.pickedAt ? " • Lấy lúc: <b>" + escapeHtml(it.pickedAt) + "</b>" : "") +
+                    "</div>" +
+                  "</div>" +
+                  '<span class="badge ' + badgeClass + '">' + escapeHtml(badgeLabel) + "</span>" +
+                "</div>" +
+                '<div class="item-controls">' +
+                  '<div class="qty-group">' +
+                    '<button class="qty-btn" data-action="dec" data-id="' + escapeHtml(it.id) + '" type="button" aria-label="Giảm">−</button>' +
+                    '<div class="qty-readout">' + it.picked + " / " + it.needed + "</div>" +
+                    '<button class="qty-btn" data-action="inc" data-id="' + escapeHtml(it.id) + '" type="button" aria-label="Tăng">+</button>' +
+                  "</div>" +
+                  '<div class="item-btn-row">' +
+                    (!isDone ? '<button class="btn-ok btn-sm" data-action="fill" data-id="' + escapeHtml(it.id) + '" type="button">✓ Lấy đủ</button>' : "") +
+                    '<button class="btn-sm" data-action="edit" data-id="' + escapeHtml(it.id) + '" type="button">✏️ Sửa</button>' +
+                    '<button class="btn-danger btn-sm" data-action="del" data-id="' + escapeHtml(it.id) + '" type="button">Xoá</button>' +
+                  "</div>" +
+                "</div>" +
+              "</div>"
+            );
+          }).join("");
+        }
+
+        var logEl = document.getElementById("logList");
+        logEl.innerHTML = state.logs.length
+          ? state.logs.map(function (line) { return '<div class="log-entry">' + escapeHtml(line) + "</div>"; }).join("")
+          : '<div class="log-entry">Chưa có lịch sử chỉnh sửa.</div>';
+
+        updateUndoButton();
+      }
+
+      // --- GẮN SỰ KIỆN CHUẨN SAFARI iOS ---
+      document.getElementById("itemsContainer").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        e.preventDefault();
+        var id = btn.getAttribute("data-id");
+        var action = btn.getAttribute("data-action");
+        var order = getActiveOrder();
+        var item = order.items.find(function (x) { return x.id === id; });
+        if (!item) return;
+
+        if (action === "dec") setItemPicked(id, item.picked - 1);
+        else if (action === "inc") setItemPicked(id, item.picked + 1);
+        else if (action === "fill") setItemPicked(id, item.needed);
+        else if (action === "edit") openEditModal(id);
+        else if (action === "del") removeItemById(id);
+      });
+
+      var autoMsgInput = document.getElementById("autoMsgInput");
+      autoMsgInput.addEventListener("paste", function () {
+        setTimeout(function () {
+          processPastedOrTypedText(autoMsgInput.value, true);
+        }, 40);
+      });
+
+      autoMsgInput.addEventListener("input", function () {
+        clearTimeout(typingTimer);
+        typingTimer = setTimeout(function () {
+          processPastedOrTypedText(autoMsgInput.value, false);
+        }, 650);
+      });
+
+      document.getElementById("parseNowBtn").addEventListener("click", function () {
+        processPastedOrTypedText(autoMsgInput.value, true);
+      });
+
+      document.getElementById("clearInputBtn").addEventListener("click", function () {
+        autoMsgInput.value = "";
+        var order = getActiveOrder();
+        order.processedLines = {};
+        showDuplicateWarning([]);
+        saveState();
+        showToast("Đã xoá ô dán tin nhắn");
+      });
+
+      document.getElementById("manualAddBtn").addEventListener("click", function () {
+        var code = document.getElementById("manualCode").value.trim().toUpperCase();
+        var name = document.getElementById("manualName").value.trim();
+        var qty = parseFloat(document.getElementById("manualQty").value);
+        var unit = document.getElementById("manualUnit").value;
+
+        if (!name) {
+          showToast("Vui lòng nhập tên sản phẩm");
+          return;
+        }
+        if (!qty || qty <= 0) {
+          showToast("Số lượng phải lớn hơn 0");
+          return;
+        }
+
+        var res = addProductToActiveOrder({ code: code, name: name, qty: qty, unit: unit }, "Thêm thủ công", false);
+        saveState();
+        render();
+        showDuplicateWarning(res.duplicateMsg ? [res.duplicateMsg] : []);
+        document.getElementById("manualCode").value = "";
+        document.getElementById("manualName").value = "";
+        document.getElementById("manualQty").value = "1";
+        showToast('Đã thêm "' + name + '"');
+      });
+
+      document.getElementById("orderSelect").addEventListener("change", function (e) {
+        state.activeOrderId = e.target.value;
+        showDuplicateWarning([]);
+        saveState();
+        render();
+        showToast("Đã chuyển sang: " + getActiveOrder().name);
+      });
+
+      document.getElementById("newOrderBtn").addEventListener("click", function () {
+        var suggested = "Đơn #" + (state.orders.length + 1) + " (" + getStamp().short.slice(0, 5) + ")";
+        var name = window.prompt("Nhập tên đơn hàng mới:", suggested);
+        if (name === null) return;
+        pushUndo("Tạo đơn mới");
+        var newOrd = createDefaultOrder(name.trim() || suggested);
+        state.orders.unshift(newOrd);
+        state.activeOrderId = newOrd.id;
+        addLog('Tạo đơn hàng mới "' + newOrd.name + '"');
+        saveState();
+        render();
+        showToast('Đã tạo "' + newOrd.name + '"');
+      });
+
+      document.getElementById("renameOrderBtn").addEventListener("click", function () {
+        var order = getActiveOrder();
+        var nextName = window.prompt("Đổi tên đơn hàng:", order.name);
+        if (!nextName || !nextName.trim()) return;
+        pushUndo("Đổi tên đơn");
+        var oldName = order.name;
+        order.name = nextName.trim();
+        addLog('Đổi tên đơn "' + oldName + '" → "' + order.name + '"');
+        saveState();
+        render();
+        showToast("Đã đổi tên đơn");
+      });
+
+      document.getElementById("deleteOrderBtn").addEventListener("click", function () {
+        var order = getActiveOrder();
+        if (state.orders.length <= 1) {
+          showToast("Phải giữ lại ít nhất 1 đơn hàng");
+          return;
+        }
+        if (!window.confirm('Xoá toàn bộ đơn "' + order.name + '"?')) return;
+        pushUndo("Xoá đơn " + order.name);
+        state.orders = state.orders.filter(function (o) { return o.id !== order.id; });
+        state.activeOrderId = state.orders[0].id;
+        addLog('Đã xoá đơn "' + order.name + '"');
+        saveState();
+        render();
+        showToast("Đã xoá đơn hàng");
+      });
+
+      document.getElementById("undoBtn").addEventListener("click", performUndo);
+
+      document.getElementById("filterTabs").addEventListener("click", function (e) {
+        var btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-filter");
+        render();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", render);
+
+      document.getElementById("resetPickedBtn").addEventListener("click", function () {
+        var order = getActiveOrder();
+        if (!order.items.length) return;
+        pushUndo("Đặt lại số đã lấy");
+        var stamp = getStamp().short;
+        order.items.forEach(function (it) {
+          it.picked = 0;
+          it.pickedAt = "";
+          it.updatedAt = stamp;
+        });
+        order.startTime = "";
+        order.lastPickTime = "";
+        addLog("[" + order.name + "] Đặt lại toàn bộ số đã lấy về 0");
+        saveState();
+        render();
+        showToast("Đã đặt lại số đã lấy về 0");
+      });
+
+      document.getElementById("clearItemsBtn").addEventListener("click", function () {
+        var order = getActiveOrder();
+        if (!order.items.length) return;
+        if (!window.confirm('Xoá tất cả sản phẩm trong "' + order.name + '"?')) return;
+        pushUndo("Xoá hết món trong đơn");
+        order.items = [];
+        order.processedLines = {};
+        order.startTime = "";
+        order.lastPickTime = "";
+        addLog("[" + order.name + "] Xoá toàn bộ sản phẩm trong đơn");
+        saveState();
+        render();
+        showToast("Đã xoá toàn bộ sản phẩm trong đơn");
+      });
+
+      // Báo cáo đơn hiện tại & tổng hợp tất cả đơn
+      document.getElementById("copyReportBtn").addEventListener("click", function () {
+        var order = getActiveOrder();
+        if (!order.items.length) {
+          showToast("Chưa có sản phẩm để sao chép báo cáo");
+          return;
+        }
+        copyTextWithIOSFallback(buildSingleOrderReportText(order), "📋 Báo cáo đơn: " + order.name);
+      });
+
+      document.getElementById("copyAllOrdersReportBtn").addEventListener("click", function () {
+        var hasAny = state.orders.some(function (o) { return o.items && o.items.length > 0; });
+        if (!hasAny) {
+          showToast("Tất cả các đơn đều chưa có sản phẩm");
+          return;
+        }
+        copyTextWithIOSFallback(buildAllOrdersReportText(), "📑 Báo cáo tổng hợp tất cả đơn");
+      });
+
+      document.getElementById("exportExcelBtn").addEventListener("click", exportSingleOrderExcel);
+      document.getElementById("exportAllOrdersExcelBtn").addEventListener("click", exportAllOrdersExcel);
+
+      // Sao lưu & Khôi phục JSON (File + Copy/Paste text dự phòng cho iPhone)
+      document.getElementById("backupBtn").addEventListener("click", function () {
+        var jsonStr = JSON.stringify(state, null, 2);
+        downloadFileIOSCompatible(
+          jsonStr,
+          "application/json;charset=utf-8",
+          "OceanPrism_Backup_" + getStamp().fileDate + ".json",
+          "📤 Đã tạo file sao lưu dữ liệu!"
+        );
+        addLog("Xuất file sao lưu dữ liệu JSON");
+        saveState();
+        render();
+      });
+
+      document.getElementById("copyBackupTextBtn").addEventListener("click", function () {
+        copyTextWithIOSFallback(JSON.stringify(state), "📋 Mã sao lưu JSON (Lưu vào Ghi chú iPhone)");
+      });
+
+      document.getElementById("restoreBtn").addEventListener("click", function () {
+        document.getElementById("restoreFileInput").click();
+      });
+
+      function applyRestoredData(rawString, sourceLabel) {
+        try {
+          var parsed = JSON.parse(rawString);
+          if (!parsed || !Array.isArray(parsed.orders) || !parsed.orders.length) {
+            showToast("⚠️ Dữ liệu sao lưu không hợp lệ");
+            return false;
+          }
+          pushUndo("Khôi phục dữ liệu");
+          state.orders = parsed.orders;
+          state.activeOrderId = parsed.activeOrderId || parsed.orders[0].id;
+          state.logs = Array.isArray(parsed.logs) ? parsed.logs : state.logs;
+          addLog("📥 Khôi phục dữ liệu từ " + sourceLabel);
+          saveState();
+          render();
+          showToast("✅ Khôi phục dữ liệu thành công!");
+          return true;
+        } catch (err) {
+          showToast("⚠️ Lỗi định dạng dữ liệu khôi phục");
+          return false;
+        }
+      }
+
+      document.getElementById("restoreFileInput").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          applyRestoredData(ev.target.result, file.name);
+          e.target.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("pasteRestoreBtn").addEventListener("click", function () {
+        document.getElementById("restoreTextArea").value = "";
+        document.getElementById("restoreTextModal").classList.add("open");
+      });
+
+      document.getElementById("cancelRestoreTextBtn").addEventListener("click", function () {
+        document.getElementById("restoreTextModal").classList.remove("open");
+      });
+
+      document.getElementById("confirmRestoreTextBtn").addEventListener("click", function () {
+        var txt = document.getElementById("restoreTextArea").value.trim();
+        if (!txt) {
+          showToast("Vui lòng dán mã JSON sao lưu vào ô");
+          return;
+        }
+        if (applyRestoredData(txt, "mã dán JSON")) {
+          document.getElementById("restoreTextModal").classList.remove("open");
+        }
+      });
+
+      // Modal fallback copy & share
+      document.getElementById("selectAllFallbackBtn").addEventListener("click", function () {
+        var ta = document.getElementById("copyFallbackTextarea");
+        ta.focus();
+        ta.select();
+        try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+        try {
+          if (document.execCommand("copy")) showToast("📋 Đã sao chép!");
+        } catch (e) {}
+      });
+
+      document.getElementById("shareSheetBtn").addEventListener("click", function () {
+        var ta = document.getElementById("copyFallbackTextarea");
+        if (navigator.share) {
+          navigator.share({ text: ta.value }).catch(function () {});
+        } else {
+          showToast("Hãy chạm giữ khung chữ phía trên để Sao chép");
+        }
+      });
+
+      document.getElementById("closeCopyModalBtn").addEventListener("click", function () {
+        document.getElementById("copyFallbackModal").classList.remove("open");
+      });
+
+      // Modal sửa & Theme & Lịch sử
+      document.getElementById("cancelEditBtn").addEventListener("click", closeEditModal);
+      document.getElementById("saveEditBtn").addEventListener("click", saveEditModal);
+      document.getElementById("editModal").addEventListener("click", function (e) {
+        if (e.target === this) closeEditModal();
+      });
+
+      document.getElementById("themeToggleBtn").addEventListener("click", function () {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        saveState();
+        render();
+      });
+
+      document.getElementById("clearLogsBtn").addEventListener("click", function () {
+        state.logs = [];
+        saveState();
+        render();
+        showToast("Đã xoá lịch sử chỉnh sửa");
+      });
+
+      function updateClock() {
+        document.getElementById("liveClock").textContent = getStamp().clock;
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Kiểm chứng ghi bộ nhớ ngay khi mở trang để báo cảnh báo nếu Safari chặn lưu
+      saveState();
+      render();
+    })();
+  </script>
+</body>
+</html>
